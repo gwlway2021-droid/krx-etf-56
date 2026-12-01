@@ -33,16 +33,30 @@ jobs:
           import json
           from pathlib import Path
           p = json.loads(Path('data/etf_56_signals.json').read_text(encoding='utf-8'))
+          s = json.loads(Path('data/etf_56_report_summary.json').read_text(encoding='utf-8'))
           assert p['fetch_status'] == 'complete', p['fetch_status']
           assert p['target_count'] == 58, p['target_count']
           assert p['analyzable_count'] == 58, p['analyzable_count']
-          print('Verified:', p['analysis_base_date'], '58/58')
+          assert len(p['analysis']) == 58
+          assert s['analysis_base_date'] == p['analysis_base_date']
+          assert s['target_count'] == s['analyzable_count'] == 58
+          assert s['fetch_status'] == 'complete'
+          groups, counts = s['groups'], s['counts']
+          assert counts['new_dead'] == len(groups['new_dead'])
+          assert counts['new_golden'] == len(groups['new_golden'])
+          assert counts['existing_valid'] == len(groups['existing_valid'])
+          assert counts['total_entry_valid'] == sum(item.get('entry_valid') is True for item in p['analysis'])
+          assert counts['new_golden_entry_valid'] == sum(item['entry_valid'] for item in groups['new_golden'])
+          assert len(s['ranking_candidates']) == counts['new_golden_entry_valid'] + counts['existing_valid']
+          seen = [item['code'] for group in groups.values() for item in group]
+          assert len(seen) == len(set(seen)), 'Duplicate signal group membership'
+          print('Verified:', p['analysis_base_date'], '58/58, summary counts:', counts)
           PY
-      - name: Publish latest validated CSV and signals
+      - name: Publish latest validated CSV, signals and compact summary
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data/etf_56_daily.csv data/etf_56_signals.json
+          git add data/etf_56_daily.csv data/etf_56_signals.json data/etf_56_report_summary.json
           if ! git diff --cached --quiet; then
             git commit -m 'Update KRX ETF 58 daily signals'
             git push
