@@ -269,6 +269,94 @@ def latest_complete_date() -> date:
     return now.date() if now.hour >= 16 else now.date() - timedelta(days=1)
 
 
+def macd_badge(indicator: dict) -> str:
+    """Return the concise signal shown in the daily report (e.g. G−★)."""
+    direction = "G" if indicator.get("line_vs_signal") == "above" else "D"
+    zero = "+" if indicator.get("line_vs_zero") == "above" else "−"
+    star = "★" if indicator.get("new_cross") == "golden" else ""
+    return direction + zero + star
+
+
+def build_report_summary(report: dict) -> dict:
+    """Small, verified report input; keep detailed calculations in signals.json.
+
+    One GitHub fetch of the detailed JSON can be too large for an automated
+    language-model report.  The short file exposes complete names and counts
+    before ChatGPT decides which candidates merit discussion.
+    """
+    analyses = report["analysis"]
+    if len(analyses) != report["target_count"]:
+        raise ValueError("원본 종목 수가 target_count와 일치하지 않습니다")
+    codes = [item["code"] for item in analyses]
+    if len(set(codes)) != len(codes):
+        raise ValueError("원본에 중복 종목코드가 있습니다")
+
+    groups: dict[str, list[dict]] = {
+        "new_dead": [],
+        "new_golden": [],
+        "existing_valid": [],
+    }
+    candidates: list[dict] = []
+    total_valid = 0
+    for item in analyses:
+        macd12 = item.get("macd_12_26_9", {})
+        macd19 = item.get("macd_19_39_9", {})
+        dead = macd19.get("new_cross") == "dead"
+        golden = (macd12.get("new_cross") == "golden" or
+                  macd19.get("new_cross") == "golden")
+        valid = item.get("entry_valid") is True
+        total_valid += int(valid)
+        identity = {"code": item["code"], "name": item["name"]}
+
+        # One final category per name; new medium-term sell takes precedence.
+        group = None
+        if dead:
+            groups["new_dead"].append(identity)
+        elif golden:
+            group = "new_golden"
+            groups[group].append({
+                **identity,
+                "both_new": macd12.get("new_cross") == macd19.get("new_cross") == "golden",
+                "entry_valid": valid,
+            })
+        elif valid:
+            group = "existing_valid"
+            groups[group].append(identity)
+
+        if valid and group is not None:
+            candidates.append({
+                **identity,
+                "group": group,
+                "close": item.get("latest_close"),
+                "rsi": item.get("rsi14"),
+                "macd12": macd_badge(macd12),
+                "macd19": macd_badge(macd19),
+                "days12": macd12.get("days_since_golden"),
+                "days19": macd19.get("days_since_golden"),
+                "gain12": macd12.get("gain_since_golden_pct"),
+                "gain19": macd19.get("gain_since_golden_pct"),
+            })
+
+    counts = {
+        "new_dead": len(groups["new_dead"]),
+        "new_golden": len(groups["new_golden"]),
+        "new_golden_entry_valid": sum(x["entry_valid"] for x in groups["new_golden"]),
+        "existing_valid": len(groups["existing_valid"]),
+        "total_entry_valid": total_valid,
+    }
+    return {
+        "schema_version": 1,
+        "source": report["source"],
+        "analysis_base_date": report["analysis_base_date"],
+        "target_count": report["target_count"],
+        "analyzable_count": report["analyzable_count"],
+        "fetch_status": report["fetch_status"],
+        "counts": counts,
+        "groups": groups,
+        "ranking_candidates": candidates,
+    }
+
+
 def write_outputs(out: Path, rows: list[dict], end: date, status: str) -> list[dict]:
     out.mkdir(parents=True, exist_ok=True)
     rows.sort(key=lambda r: (r["code"], r["date"]))
@@ -295,6 +383,11 @@ def write_outputs(out: Path, rows: list[dict], end: date, status: str) -> list[d
         "analysis": analyses,
     }
     (out / "etf_56_signals.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    summary = build_report_summary(report)
+    (out / "etf_56_report_summary.json").write_text(
+        json.dumps(summary, ensure_ascii=False, separators=(",", ":")) + "\n",
+        encoding="utf-8",
+    )
     return analyses
 
 
@@ -309,6 +402,30 @@ def run_self_test() -> None:
     d = date(2026, 11, 25)
     data = parsed_day([{"ISU_CD": "0173Y0", "BAS_DD": "20261125", "TDD_CLSPRC": "6,360"}], d)
     assert len(data) == 1 and data[0]["close"] == 6360
+    sample_golden = {"line_vs_signal": "above", "line_vs_zero": "below_or_equal",
+                     "new_cross": "golden", "days_since_golden": 0, "gain_since_golden_pct": 0}
+    sample_old = {"line_vs_signal": "above", "line_vs_zero": "below_or_equal",
+                  "new_cross": "none", "days_since_golden": 3, "gain_since_golden_pct": 2}
+    sample_dead = {"line_vs_signal": "below_or_equal", "line_vs_zero": "below_or_equal",
+                   "new_cross": "dead"}
+    fixture = {
+        "source": "test", "analysis_base_date": "2026-11-25",
+        "target_count": 3, "analyzable_count": 3, "fetch_status": "complete",
+        "analysis": [
+            {"code": "1", "name": "new", "entry_valid": True,
+             "macd_12_26_9": sample_golden, "macd_19_39_9": sample_golden},
+            {"code": "2", "name": "old", "entry_valid": True,
+             "macd_12_26_9": sample_old, "macd_19_39_9": sample_old},
+            {"code": "3", "name": "sell", "entry_valid": False,
+             "macd_12_26_9": sample_old, "macd_19_39_9": sample_dead},
+        ],
+    }
+    s = build_report_summary(fixture)
+    assert s["counts"] == {
+        "new_dead": 1, "new_golden": 1, "new_golden_entry_valid": 1,
+        "existing_valid": 1, "total_entry_valid": 2,
+    }
+    assert len(s["ranking_candidates"]) == 2
     print("PASS: 58개 종목 목록·제외 2개·가격·MACD·RSI 테스트")
 
 
