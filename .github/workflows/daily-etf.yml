@@ -2,6 +2,8 @@ name: KRX ETF 58 daily data
 
 on:
   schedule:
+    - cron: '15 20 * * *'
+    - cron: '15 21 * * *'
     - cron: '15 22 * * *'
   workflow_dispatch:
 
@@ -18,16 +20,44 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v5
+      - name: Check published data freshness
+        id: freshness
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from datetime import datetime, timedelta
+          from zoneinfo import ZoneInfo
+          from pathlib import Path
+          expected = datetime.now(ZoneInfo("Asia/Seoul")).date() - timedelta(days=1)
+          while expected.weekday() >= 5:
+              expected -= timedelta(days=1)
+          try:
+              s = json.loads(Path('data/etf_56_report_summary.json').read_text())
+              ready = (s['analysis_base_date'] == expected.isoformat()
+                       and s['schema_version'] == 1
+                       and s['target_count'] == s['analyzable_count'] == 58
+                       and s['fetch_status'] == 'complete'
+                       and all(s['counts'][k] == len(s['groups'][k]) for k in ('new_dead','new_golden','existing_valid')))
+          except (OSError, ValueError, KeyError, TypeError):
+              ready = False
+          ready = ready and os.environ.get('GITHUB_EVENT_NAME') == 'schedule'
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
+              print('ready=' + str(ready).lower(), file=f)
+          PY
       - uses: actions/setup-python@v6
+        if: steps.freshness.outputs.ready != 'true'
         with:
           python-version: '3.12'
       - name: Test indicator calculations
+        if: steps.freshness.outputs.ready != 'true'
         run: python krx_etf_56_daily.py --self-test
       - name: Fetch confirmed KRX closes and calculate signals
+        if: steps.freshness.outputs.ready != 'true'
         env:
           KRX_AUTH_KEY: ${{ secrets.KRX_AUTH_KEY }}
         run: python krx_etf_56_daily.py --out data
       - name: Verify report is complete
+        if: steps.freshness.outputs.ready != 'true'
         run: |
           python - <<'PY'
           import json
@@ -53,6 +83,7 @@ jobs:
           print('Verified:', p['analysis_base_date'], '58/58, summary counts:', counts)
           PY
       - name: Publish latest validated CSV, signals and compact summary
+        if: steps.freshness.outputs.ready != 'true'
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
