@@ -103,14 +103,14 @@ def number(raw: object) -> float | None:
         return None
 
 
-def request_day(day: date, key: str, retries: int = 3) -> list[dict]:
+def request_day(day: date, key: str, retries: int = 5) -> list[dict]:
     req = Request(
         URL + "?" + urlencode({"basDd": day.strftime("%Y%m%d")}),
         headers={"AUTH_KEY": key, "Accept": "application/json", "User-Agent": "KRX-ETF-Research/1.0"},
     )
     for attempt in range(retries):
         try:
-            with urlopen(req, timeout=25) as response:
+            with urlopen(req, timeout=45) as response:
                 payload = json.load(response)
             if not isinstance(payload, dict) or not isinstance(payload.get("OutBlock_1"), list):
                 raise RuntimeError(f"{day}: OutBlock_1 응답 구조 누락")
@@ -123,7 +123,8 @@ def request_day(day: date, key: str, retries: int = 3) -> list[dict]:
         except (URLError, TimeoutError, json.JSONDecodeError) as err:
             if attempt == retries - 1:
                 raise RuntimeError(f"{day}: 요청 실패 {type(err).__name__}") from err
-        time.sleep(1.5 * (attempt + 1))
+        print(f"KRX {day}: retry {attempt + 1}/{retries - 1}", file=sys.stderr, flush=True)
+        time.sleep(min(30, 5 * (2 ** attempt)))
     return []
 
 
