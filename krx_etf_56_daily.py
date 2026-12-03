@@ -481,6 +481,16 @@ def main() -> int:
                 continue
             try:
                 daily = parsed_day(request_day(day, key), day)
+                print(f"KRX {day}: 대상 종목 {len({row['code'] for row in daily})}/58개 반환", flush=True)
+                if day == end and len({row["code"] for row in daily}) != len(TARGETS):
+                    for delay in (15, 30, 60):
+                        time.sleep(delay)
+                        daily = parsed_day(request_day(day, key), day)
+                        print(f"KRX {day}: 재조회 대상 종목 {len({row['code'] for row in daily})}/58개", flush=True)
+                        if len({row["code"] for row in daily}) == len(TARGETS):
+                            break
+                    if len({row["code"] for row in daily}) != len(TARGETS):
+                        raise RuntimeError(f"{day}: 최신 평일 데이터 미확보 (휴장 가능성 포함); 기존 공개 데이터 유지")
             except RuntimeError as exc:
                 # 진행 중 끊겨도 받은 데이터는 보존하고 실패를 표기합니다.
                 fetch_status = "partial_failure"
