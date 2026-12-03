@@ -20,6 +20,9 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 0
       - name: Check published data freshness
         id: freshness
         run: |
@@ -90,5 +93,17 @@ jobs:
           git add data/etf_56_daily.csv data/etf_56_signals.json data/etf_56_report_summary.json
           if ! git diff --cached --quiet; then
             git commit -m 'Update KRX ETF 58 daily signals'
-            git push
+            for attempt in 1 2 3; do
+              git fetch origin main
+              if ! git rebase origin/main; then
+                git rebase --abort
+                echo "Concurrent data change; rerun from latest main rather than overwrite."
+                exit 1
+              fi
+              if git push origin HEAD:main; then
+                exit 0
+              fi
+              sleep $((attempt * 5))
+            done
+            exit 1
           fi
