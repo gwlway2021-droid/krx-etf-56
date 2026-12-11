@@ -110,19 +110,24 @@ def request_day(day: date, key: str, retries: int = 5) -> list[dict]:
     )
     for attempt in range(retries):
         try:
-            with urlopen(req, timeout=45) as response:
+            with urlopen(req, timeout=60) as response:
                 payload = json.load(response)
             if not isinstance(payload, dict) or not isinstance(payload.get("OutBlock_1"), list):
                 raise RuntimeError(f"{day}: OutBlock_1 응답 구조 누락")
             return payload["OutBlock_1"]
         except HTTPError as err:
+            print(f"KRX {day}: attempt {attempt + 1}/{retries}, HTTP {err.code}", file=sys.stderr, flush=True)
             if err.code in (401, 403):
                 raise RuntimeError(f"{day}: HTTP {err.code} 인증키 또는 서비스 이용승인을 확인하세요") from err
             if err.code not in (429, 500, 502, 503, 504) or attempt == retries - 1:
                 raise RuntimeError(f"{day}: KRX HTTP {err.code}") from err
         except (URLError, TimeoutError, json.JSONDecodeError) as err:
+            reason = getattr(err, 'reason', err)
+            detail = str(reason).replace(key, '[REDACTED]') if key else str(reason)
+            detail = ' '.join(detail.split())[:500]
+            print(f"KRX {day}: attempt {attempt + 1}/{retries}, {type(err).__name__}, reason={type(reason).__name__}: {detail}", file=sys.stderr, flush=True)
             if attempt == retries - 1:
-                raise RuntimeError(f"{day}: 요청 실패 {type(err).__name__}") from err
+                raise RuntimeError(f"{day}: 요청 실패 {type(err).__name__}: {detail}") from err
         print(f"KRX {day}: retry {attempt + 1}/{retries - 1}", file=sys.stderr, flush=True)
         time.sleep(min(30, 5 * (2 ** attempt)))
     return []
