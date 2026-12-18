@@ -109,6 +109,7 @@ def request_day(day: date, key: str, retries: int = 5) -> list[dict]:
         headers={"AUTH_KEY": key, "Accept": "application/json", "User-Agent": "KRX-ETF-Research/1.0"},
     )
     for attempt in range(retries):
+        retry_delay = min(30, 5 * (2 ** attempt))
         try:
             with urlopen(req, timeout=60) as response:
                 payload = json.load(response)
@@ -136,8 +137,10 @@ def request_day(day: date, key: str, retries: int = 5) -> list[dict]:
             print(f"KRX {day}: attempt {attempt + 1}/{retries}, HTTP {err.code}", file=sys.stderr, flush=True)
             if err.code in (401, 403):
                 raise RuntimeError(f"{day}: HTTP {err.code} 인증키 또는 서비스 이용승인을 확인하세요") from err
-            if err.code not in (429, 500, 502, 503, 504) or attempt == retries - 1:
+            if err.code not in (404, 429, 500, 502, 503, 504) or attempt == retries - 1:
                 raise RuntimeError(f"{day}: KRX HTTP {err.code}") from err
+            if err.code == 404:
+                retry_delay = (15, 30, 60, 120)[min(attempt, 3)]
         except (URLError, TimeoutError, json.JSONDecodeError) as err:
             reason = getattr(err, 'reason', err)
             detail = str(reason).replace(key, '[REDACTED]') if key else str(reason)
@@ -146,7 +149,7 @@ def request_day(day: date, key: str, retries: int = 5) -> list[dict]:
             if attempt == retries - 1:
                 raise RuntimeError(f"{day}: 요청 실패 {type(err).__name__}: {detail}") from err
         print(f"KRX {day}: retry {attempt + 1}/{retries - 1}", file=sys.stderr, flush=True)
-        time.sleep(min(30, 5 * (2 ** attempt)))
+        time.sleep(retry_delay)
     return []
 
 
