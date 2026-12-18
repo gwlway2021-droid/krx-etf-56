@@ -112,6 +112,23 @@ def request_day(day: date, key: str, retries: int = 5) -> list[dict]:
         try:
             with urlopen(req, timeout=60) as response:
                 payload = json.load(response)
+            # Log only counts and types, never response values, headers or credentials.
+            block = payload.get("OutBlock_1") if isinstance(payload, dict) else None
+            print(f"KRX {day}: response_type={type(payload).__name__}, "
+                  f"top_level_field_count={len(payload) if isinstance(payload, dict) else 0}, "
+                  f"OutBlock_1_type={type(block).__name__}, "
+                  f"total_rows={len(block) if isinstance(block, list) else 0}", flush=True)
+            if isinstance(block, list):
+                objects = [row for row in block if isinstance(row, dict)]
+                code_rows = [row for row in objects if "ISU_CD" in row]
+                matched = [row for row in code_rows
+                           if str(row.get("ISU_CD", "")).strip().upper() in TARGETS]
+                print(f"KRX {day}: object_rows={len(objects)}, "
+                      f"ISU_CD_present={len(code_rows)}, "
+                      f"TDD_CLSPRC_present={sum('TDD_CLSPRC' in row for row in objects)}, "
+                      f"BAS_DD_present={sum('BAS_DD' in row for row in objects)}, "
+                      f"target_rows={len(matched)}, "
+                      f"unique_target_codes={len({str(row.get('ISU_CD', '')).strip().upper() for row in matched})}", flush=True)
             if not isinstance(payload, dict) or not isinstance(payload.get("OutBlock_1"), list):
                 raise RuntimeError(f"{day}: OutBlock_1 응답 구조 누락")
             return payload["OutBlock_1"]
