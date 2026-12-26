@@ -1,8 +1,8 @@
 {
   "source": "KRX Open API ETF 일별매매정보 (일별 종가, 수정종가 아님)",
-  "requested_end": "2026-12-24",
+  "requested_end": "2026-12-26",
   "analysis_base_date": "2026-12-24",
-  "collected_trading_days": 283,
+  "collected_trading_days": 282,
   "target_count": 58,
   "analyzable_count": 58,
   "fetch_status": "complete",
@@ -10,14 +10,14 @@
     {
       "code": "148020",
       "name": "RISE 200",
-      "count": 283,
+      "count": 282,
       "status": "delayed_entry_valid",
       "latest_date": "2026-12-24",
       "latest_close": 81770.0,
       "rsi14": 49.8803,
       "macd_12_26_9": {
-        "macd": -785.596495,
-        "signal": -1203.195369,
+        "macd": -785.596496,
+        "signal": -1203.19537,
         "line_vs_signal": "above",
         "line_vs_zero": "below_or_equal",
         "new_cross": "none",
@@ -34,8 +34,8 @@
         "golden_still_active": true
       },
       "macd_19_39_9": {
-        "macd": -2421.146358,
-        "signal": -2975.32039,
+        "macd": -2421.147351,
+        "signal": -2975.321647,
         "line_vs_signal": "above",
         "line_vs_zero": "below_or_equal",
         "new_cross": "none",
@@ -57,14 +57,14 @@
     {
       "code": "396500",
       "name": "TIGER 반도체TOP10",
-      "count": 283,
+      "count": 282,
       "status": "delayed_entry_valid",
       "latest_date": "2026-12-24",
       "latest_close": 25240.0,
       "rsi14": 46.5059,
       "macd_12_26_9": {
         "macd": -528.865287,
-        "signal": -629.724507,
+        "signal": -629.724508,
         "line_vs_signal": "above",
         "line_vs_zero": "below_or_equal",
         "new_cross": "none",
@@ -81,8 +81,8 @@
         "golden_still_active": true
       },
       "macd_19_39_9": {
-        "macd": -1149.406305,
-        "signal": -1310.991055,
+        "macd": -1149.406658,
+        "signal": -1310.991501,
         "line_vs_signal": "above",
         "line_vs_zero": "below_or_equal",
         "new_cross": "none",
@@ -104,7 +104,7 @@
     {
       "code": "367760",
       "name": "RISE 네트워크인프라",
-      "count": 283,
+      "count": 282,
       "status": "delayed_entry_valid",
       "latest_date": "2026-12-24",
       "latest_close": 43045.0,
@@ -128,8 +128,8 @@
         "golden_still_active": true
       },
       "macd_19_39_9": {
-        "macd": -1221.986215,
-        "signal": -1652.646516,
+        "macd": -1221.986628,
+        "signal": -1652.647039,
         "line_vs_signal": "above",
         "line_vs_zero": "below_or_equal",
         "new_cross": "none",
@@ -151,7 +151,7 @@
     {
       "code": "139270",
       "name": "TIGER 200 금융",
-      "count": 283,
+      "count": 282,
       "status": "recent_5d_golden",
       "latest_date": "2026-12-24",
       "latest_close": 14770.0,
@@ -245,7 +245,7 @@
     {
       "code": "469070",
       "name": "RISE AI&로봇",
-      "count": 283,
+      "count": 282,
       "status": "entry_conditions_unmet",
       "latest_date": "2026-12-24",
       "latest_close": 11135.0,
@@ -269,8 +269,8 @@
         "golden_still_active": true
       },
       "macd_19_39_9": {
-        "macd": 373.799742,
-        "signal": 298.82433,
+        "macd": 373.799105,
+        "signal": 298.823522,
         "line_vs_signal": "above",
         "line_vs_zero": "above",
         "new_cross": "none",
@@ -292,14 +292,14 @@
     {
       "code": "487240",
       "name": "KODEX AI전력핵심설비",
-      "count": 283,
+      "count": 282,
       "status": "entry_conditions_unmet",
       "latest_date": "2026-12-24",
       "latest_close": 27750.0,
       "rsi14": 56.588,
       "macd_12_26_9": {
-        "macd": 765.189163,
-        "signal": 621.450189,
+        "macd": 765.189162,
+        "signal": 621.450188,
         "line_vs_signal": "above",
         "line_vs_zero": "above",
         "new_cross": "none",
@@ -316,8 +316,8 @@
         "golden_still_active": true
       },
       "macd_19_39_9": {
-        "macd": 156.438849,
-        "signal": -191.481442,
+        "macd": 156.437737,
+        "signal": -191.482852,
         "line_vs_signal": "above",
         "line_vs_zero": "above",
         "new_cross": "none",
@@ -339,7 +339,7 @@
     {
       "code": "102970",
       "name": "KODEX 증권",
-      "count": 283,
+      "count": 282,
       "status": "recent_5d_golden",
       "latest_date": "2026-12-24",
       "latest_close": 15870.0,
@@ -363,8 +363,8 @@
         "golden_still_active": true
       },
       "macd_19_39_9": {
-        "macd": 47.114397,
-        "signal": -73.883159,
+        "macd": 47.114235,
+        "signal": -73.883364,
         "line_vs_signal": "above",
         "line_vs_zero": "above",
         "new_cross": "none",
@@ -433,7 +433,7 @@
     {
       "code": "138540",
       "name": "TIGER 현대차그룹플러스",
-      "count": 283,
+      "count": 282,
       "status": "entry_conditions_unmet",
       "latest_date": "2026-12-24",
       "latest_close": 46045.0,
@@ -457,8 +457,8 @@
         "golden_still_active": true
       },
       "macd_19_39_9": {
-        "macd": 491.78816,
-        "signal": -206.40902,
+        "macd": 491.788448,
+        "signal": -206.408656,
         "line_vs_signal": "above",
         "line_vs_zero": "above",
         "new_cross": "none",
@@ -480,7 +480,7 @@
     {
       "code": "138530",
       "name": "TIGER LG그룹플러스",
-      "count": 283,
+      "count": 282,
       "status": "delayed_entry_valid",
       "latest_date": "2026-12-24",
       "latest_close": 11315.0,
@@ -504,8 +504,8 @@
         "golden_still_active": true
       },
       "macd_19_39_9": {
-        "macd": 77.521254,
-        "signal": -15.095121,
+        "macd": 77.521283,
+        "signal": -15.095084,
         "line_vs_signal": "above",
         "line_vs_zero": "above",
         "new_cross": "none",
@@ -527,7 +527,7 @@
     {
       "code": "0091P0",
       "name": "TIGER 코리아원자력",
-      "count": 283,
+      "count": 282,
       "status": "delayed_entry_valid",
       "latest_date": "2026-12-24",
       "latest_close": 12140.0,
@@ -551,8 +551,8 @@
         "golden_still_active": true
       },
       "macd_19_39_9": {
-        "macd": -317.809768,
-        "signal": -526.689433,
+        "macd": -317.809679,
+        "signal": -526.689321,
         "line_vs_signal": "above",
         "line_vs_zero": "below_or_equal",
         "new_cross": "none",
@@ -574,7 +574,7 @@
     {
       "code": "364990",
       "name": "TIGER 게임TOP10",
-      "count": 283,
+      "count": 282,
       "status": "new_buy_signal",
       "latest_date": "2026-12-24",
       "latest_close": 4240.0,
@@ -598,8 +598,8 @@
         "golden_still_active": true
       },
       "macd_19_39_9": {
-        "macd": -40.650148,
-        "signal": -46.2624,
+        "macd": -40.650203,
+        "signal": -46.26247,
         "line_vs_signal": "above",
         "line_vs_zero": "below_or_equal",
         "new_cross": "none",
@@ -621,7 +621,7 @@
     {
       "code": "364970",
       "name": "TIGER 바이오TOP10",
-      "count": 283,
+      "count": 282,
       "status": "delayed_entry_valid",
       "latest_date": "2026-12-24",
       "latest_close": 6580.0,
@@ -645,8 +645,8 @@
         "golden_still_active": false
       },
       "macd_19_39_9": {
-        "macd": -16.473271,
-        "signal": -21.613779,
+        "macd": -16.473326,
+        "signal": -21.613849,
         "line_vs_signal": "above",
         "line_vs_zero": "below_or_equal",
         "new_cross": "none",
@@ -668,7 +668,7 @@
     {
       "code": "244580",
       "name": "KODEX 바이오",
-      "count": 283,
+      "count": 282,
       "status": "delayed_entry_valid",
       "latest_date": "2026-12-24",
       "latest_close": 8000.0,
@@ -692,8 +692,8 @@
         "golden_still_active": true
       },
       "macd_19_39_9": {
-        "macd": 149.30345,
-        "signal": 118.270124,
+        "macd": 149.303432,
+        "signal": 118.270101,
         "line_vs_signal": "above",
         "line_vs_zero": "above",
         "new_cross": "none",
@@ -715,7 +715,7 @@
     {
       "code": "279530",
       "name": "KODEX 고배당주",
-      "count": 283,
+      "count": 282,
       "status": "recent_5d_golden",
       "latest_date": "2026-12-24",
       "latest_close": 16025.0,
@@ -739,8 +739,8 @@
         "golden_still_active": true
       },
       "macd_19_39_9": {
-        "macd": -179.465951,
-        "signal": -227.632959,
+        "macd": -179.465933,
+        "signal": -227.632936,
         "line_vs_signal": "above",
         "line_vs_zero": "below_or_equal",
         "new_cross": "none",
@@ -762,7 +762,7 @@
     {
       "code": "117700",
       "name": "KODEX 건설",
-      "count": 283,
+      "count": 282,
       "status": "delayed_entry_valid",
       "latest_date": "2026-12-24",
       "latest_close": 6295.0,
@@ -786,8 +786,8 @@
         "golden_still_active": true
       },
       "macd_19_39_9": {
-        "macd": 29.803113,
-        "signal": -33.469208,
+        "macd": 29.803128,
+        "signal": -33.469188,
         "line_vs_signal": "above",
         "line_vs_zero": "above",
         "new_cross": "none",
@@ -809,14 +809,14 @@
     {
       "code": "143860",
       "name": "TIGER 헬스케어",
-      "count": 283,
+      "count": 282,
       "status": "delayed_entry_valid",
       "latest_date": "2026-12-24",
       "latest_close": 34220.0,
       "rsi14": 49.7477,
       "macd_12_26_9": {
         "macd": 231.533922,
-        "signal": 259.002472,
+        "signal": 259.002471,
         "line_vs_signal": "below_or_equal",
         "line_vs_zero": "above",
         "new_cross": "dead",
@@ -833,8 +833,8 @@
         "golden_still_active": false
       },
       "macd_19_39_9": {
-        "macd": 139.856475,
-        "signal": 88.699594,
+        "macd": 139.856277,
+        "signal": 88.699343,
         "line_vs_signal": "above",
         "line_vs_zero": "above",
         "new_cross": "none",
@@ -856,7 +856,7 @@
     {
       "code": "469170",
       "name": "ACE 포스코그룹포커스",
-      "count": 283,
+      "count": 282,
       "status": "delayed_entry_valid",
       "latest_date": "2026-12-24",
       "latest_close": 5655.0,
@@ -880,8 +880,8 @@
         "golden_still_active": false
       },
       "macd_19_39_9": {
-        "macd": 50.100071,
-        "signal": 43.102127,
+        "macd": 50.099982,
+        "signal": 43.102014,
         "line_vs_signal": "above",
         "line_vs_zero": "above",
         "new_cross": "none",
@@ -903,7 +903,7 @@
     {
       "code": "0000J0",
       "name": "PLUS 한화그룹주",
-      "count": 283,
+      "count": 282,
       "status": "entry_conditions_unmet",
       "latest_date": "2026-12-24",
       "latest_close": 21150.0,
@@ -927,8 +927,8 @@
         "golden_still_active": true
       },
       "macd_19_39_9": {
-        "macd": -247.198237,
-        "signal": -554.997067,
+        "macd": -247.198574,
+        "signal": -554.997494,
         "line_vs_signal": "above",
         "line_vs_zero": "below_or_equal",
         "new_cross": "none",
@@ -950,7 +950,7 @@
     {
       "code": "228790",
       "name": "TIGER 화장품",
-      "count": 283,
+      "count": 282,
       "status": "watch",
       "latest_date": "2026-12-24",
       "latest_close": 3690.0,
@@ -974,8 +974,8 @@
         "golden_still_active": false
       },
       "macd_19_39_9": {
-        "macd": 8.552404,
-        "signal": 17.067402,
+        "macd": 8.552383,
+        "signal": 17.067375,
         "line_vs_signal": "below_or_equal",
         "line_vs_zero": "above",
         "new_cross": "none",
@@ -997,13 +997,13 @@
     {
       "code": "494670",
       "name": "TIGER 조선TOP10",
-      "count": 283,
+      "count": 282,
       "status": "delayed_entry_valid",
       "latest_date": "2026-12-24",
       "latest_close": 15515.0,
       "rsi14": 57.5622,
       "macd_12_26_9": {
-        "macd": 174.993896,
+        "macd": 174.993895,
         "signal": 13.663834,
         "line_vs_signal": "above",
         "line_vs_zero": "above",
@@ -1021,8 +1021,8 @@
         "golden_still_active": true
       },
       "macd_19_39_9": {
-        "macd": -273.958337,
-        "signal": -493.770081,
+        "macd": -273.958353,
+        "signal": -493.7701,
         "line_vs_signal": "above",
         "line_vs_zero": "below_or_equal",
         "new_cross": "none",
@@ -1044,14 +1044,14 @@
     {
       "code": "466920",
       "name": "SOL 조선TOP3플러스",
-      "count": 283,
+      "count": 282,
       "status": "delayed_entry_valid",
       "latest_date": "2026-12-24",
       "latest_close": 19320.0,
       "rsi14": 56.6096,
       "macd_12_26_9": {
         "macd": 171.779906,
-        "signal": -24.437921,
+        "signal": -24.43792,
         "line_vs_signal": "above",
         "line_vs_zero": "above",
         "new_cross": "none",
@@ -1068,8 +1068,8 @@
         "golden_still_active": true
       },
       "macd_19_39_9": {
-        "macd": -403.570448,
-        "signal": -675.001637,
+        "macd": -403.570391,
+        "signal": -675.001564,
         "line_vs_signal": "above",
         "line_vs_zero": "below_or_equal",
         "new_cross": "none",
@@ -1091,14 +1091,14 @@
     {
       "code": "449450",
       "name": "PLUS K방산",
-      "count": 283,
+      "count": 282,
       "status": "delayed_entry_valid",
       "latest_date": "2026-12-24",
       "latest_close": 36470.0,
       "rsi14": 57.7463,
       "macd_12_26_9": {
-        "macd": 296.228377,
-        "signal": -71.999133,
+        "macd": 296.228376,
+        "signal": -71.999134,
         "line_vs_signal": "above",
         "line_vs_zero": "above",
         "new_cross": "none",
@@ -1115,8 +1115,8 @@
         "golden_still_active": true
       },
       "macd_19_39_9": {
-        "macd": -804.781388,
-        "signal": -1314.865441,
+        "macd": -804.782402,
+        "signal": -1314.866724,
         "line_vs_signal": "above",
         "line_vs_zero": "below_or_equal",
         "new_cross": "none",
@@ -1138,7 +1138,7 @@
     {
       "code": "305720",
       "name": "KODEX 2차전지산업",
-      "count": 283,
+      "count": 282,
       "status": "delayed_entry_valid",
       "latest_date": "2026-12-24",
       "latest_close": 12625.0,
@@ -1162,8 +1162,8 @@
         "golden_still_active": true
       },
       "macd_19_39_9": {
-        "macd": -99.113008,
-        "signal": -160.300231,
+        "macd": -99.11315,
+        "signal": -160.30041,
         "line_vs_signal": "above",
         "line_vs_zero": "below_or_equal",
         "new_cross": "none",
@@ -1185,7 +1185,7 @@
     {
       "code": "462010",
       "name": "TIGER 2차전지소재Fn",
-      "count": 283,
+      "count": 282,
       "status": "delayed_entry_valid",
       "latest_date": "2026-12-24",
       "latest_close": 4210.0,
@@ -1209,8 +1209,8 @@
         "golden_still_active": false
       },
       "macd_19_39_9": {
-        "macd": -8.073986,
-        "signal": -21.62639,
+        "macd": -8.074077,
+        "signal": -21.626506,
         "line_vs_signal": "above",
         "line_vs_zero": "below_or_equal",
         "new_cross": "none",
@@ -1232,7 +1232,7 @@
     {
       "code": "229200",
       "name": "KODEX 코스닥150",
-      "count": 283,
+      "count": 282,
       "status": "delayed_entry_valid",
       "latest_date": "2026-12-24",
       "latest_close": 11690.0,
@@ -1256,8 +1256,8 @@
         "golden_still_active": true
       },
       "macd_19_39_9": {
-        "macd": -123.503976,
-        "signal": -185.887829,
+        "macd": -123.504166,
+        "signal": -185.888071,
         "line_vs_signal": "above",
         "line_vs_zero": "below_or_equal",
         "new_cross": "none",
@@ -1279,7 +1279,7 @@
     {
       "code": "411060",
       "name": "ACE KRX금현물",
-      "count": 283,
+      "count": 282,
       "status": "delayed_entry_valid",
       "latest_date": "2026-12-24",
       "latest_close": 21920.0,
@@ -1303,8 +1303,8 @@
         "golden_still_active": true
       },
       "macd_19_39_9": {
-        "macd": -561.37172,
-        "signal": -631.024495,
+        "macd": -561.371696,
+        "signal": -631.024465,
         "line_vs_signal": "above",
         "line_vs_zero": "below_or_equal",
         "new_cross": "none",
@@ -1326,7 +1326,7 @@
     {
       "code": "475050",
       "name": "ACE KPOP포커스",
-      "count": 283,
+      "count": 282,
       "status": "watch",
       "latest_date": "2026-12-24",
       "latest_close": 7700.0,
@@ -1350,8 +1350,8 @@
         "golden_still_active": false
       },
       "macd_19_39_9": {
-        "macd": 145.413542,
-        "signal": 190.621544,
+        "macd": 145.413443,
+        "signal": 190.621418,
         "line_vs_signal": "below_or_equal",
         "line_vs_zero": "above",
         "new_cross": "none",
@@ -1373,14 +1373,14 @@
     {
       "code": "445290",
       "name": "KODEX 로봇액티브",
-      "count": 283,
+      "count": 282,
       "status": "entry_conditions_unmet",
       "latest_date": "2026-12-24",
       "latest_close": 29750.0,
       "rsi14": 58.9936,
       "macd_12_26_9": {
         "macd": 805.980785,
-        "signal": 764.513848,
+        "signal": 764.513847,
         "line_vs_signal": "above",
         "line_vs_zero": "above",
         "new_cross": "none",
@@ -1397,8 +1397,8 @@
         "golden_still_active": true
       },
       "macd_19_39_9": {
-        "macd": 633.616524,
-        "signal": 455.376407,
+        "macd": 633.615578,
+        "signal": 455.375209,
         "line_vs_signal": "above",
         "line_vs_zero": "above",
         "new_cross": "none",
@@ -1467,7 +1467,7 @@
     {
       "code": "228800",
       "name": "TIGER 여행레저",
-      "count": 283,
+      "count": 282,
       "status": "watch",
       "latest_date": "2026-12-24",
       "latest_close": 2460.0,
@@ -1491,8 +1491,8 @@
         "golden_still_active": false
       },
       "macd_19_39_9": {
-        "macd": -21.128349,
-        "signal": -12.64067,
+        "macd": -21.128334,
+        "signal": -12.64065,
         "line_vs_signal": "below_or_equal",
         "line_vs_zero": "below_or_equal",
         "new_cross": "none",
@@ -1514,14 +1514,14 @@
     {
       "code": "457990",
       "name": "PLUS 태양광&ESS",
-      "count": 283,
+      "count": 282,
       "status": "delayed_entry_valid",
       "latest_date": "2026-12-24",
       "latest_close": 28060.0,
       "rsi14": 48.4043,
       "macd_12_26_9": {
-        "macd": 1.863645,
-        "signal": -63.217405,
+        "macd": 1.863644,
+        "signal": -63.217406,
         "line_vs_signal": "above",
         "line_vs_zero": "above",
         "new_cross": "none",
@@ -1538,8 +1538,8 @@
         "golden_still_active": true
       },
       "macd_19_39_9": {
-        "macd": -539.118965,
-        "signal": -740.53163,
+        "macd": -539.119837,
+        "signal": -740.532735,
         "line_vs_signal": "above",
         "line_vs_zero": "below_or_equal",
         "new_cross": "none",
@@ -1561,13 +1561,13 @@
     {
       "code": "139230",
       "name": "TIGER 200 중공업",
-      "count": 283,
+      "count": 282,
       "status": "delayed_entry_valid",
       "latest_date": "2026-12-24",
       "latest_close": 9010.0,
       "rsi14": 57.8639,
       "macd_12_26_9": {
-        "macd": 121.87578,
+        "macd": 121.875779,
         "signal": 20.881197,
         "line_vs_signal": "above",
         "line_vs_zero": "above",
@@ -1585,8 +1585,8 @@
         "golden_still_active": true
       },
       "macd_19_39_9": {
-        "macd": -165.510816,
-        "signal": -306.984323,
+        "macd": -165.51102,
+        "signal": -306.984581,
         "line_vs_signal": "above",
         "line_vs_zero": "below_or_equal",
         "new_cross": "none",
@@ -1608,14 +1608,14 @@
     {
       "code": "091180",
       "name": "KODEX 자동차",
-      "count": 283,
+      "count": 282,
       "status": "entry_conditions_unmet",
       "latest_date": "2026-12-24",
       "latest_close": 26360.0,
       "rsi14": 72.5736,
       "macd_12_26_9": {
         "macd": 845.059182,
-        "signal": 452.26428,
+        "signal": 452.264281,
         "line_vs_signal": "above",
         "line_vs_zero": "above",
         "new_cross": "none",
@@ -1632,8 +1632,8 @@
         "golden_still_active": true
       },
       "macd_19_39_9": {
-        "macd": 396.190004,
-        "signal": 12.393775,
+        "macd": 396.190127,
+        "signal": 12.393931,
         "line_vs_signal": "above",
         "line_vs_zero": "above",
         "new_cross": "none",
@@ -1655,7 +1655,7 @@
     {
       "code": "300950",
       "name": "KODEX 게임산업",
-      "count": 283,
+      "count": 282,
       "status": "recent_5d_golden",
       "latest_date": "2026-12-24",
       "latest_close": 4975.0,
@@ -1679,8 +1679,8 @@
         "golden_still_active": false
       },
       "macd_19_39_9": {
-        "macd": -44.926004,
-        "signal": -48.882354,
+        "macd": -44.926064,
+        "signal": -48.88243,
         "line_vs_signal": "above",
         "line_vs_zero": "below_or_equal",
         "new_cross": "none",
@@ -1702,7 +1702,7 @@
     {
       "code": "139250",
       "name": "TIGER 200 에너지화학",
-      "count": 283,
+      "count": 282,
       "status": "delayed_entry_valid",
       "latest_date": "2026-12-24",
       "latest_close": 14550.0,
@@ -1726,8 +1726,8 @@
         "golden_still_active": true
       },
       "macd_19_39_9": {
-        "macd": -115.165495,
-        "signal": -205.24065,
+        "macd": -115.165615,
+        "signal": -205.240802,
         "line_vs_signal": "above",
         "line_vs_zero": "below_or_equal",
         "new_cross": "none",
@@ -1749,14 +1749,14 @@
     {
       "code": "139260",
       "name": "TIGER 200 IT",
-      "count": 283,
+      "count": 282,
       "status": "delayed_entry_valid",
       "latest_date": "2026-12-24",
       "latest_close": 99035.0,
       "rsi14": 49.4515,
       "macd_12_26_9": {
-        "macd": -938.952133,
-        "signal": -1417.468038,
+        "macd": -938.952134,
+        "signal": -1417.46804,
         "line_vs_signal": "above",
         "line_vs_zero": "below_or_equal",
         "new_cross": "none",
@@ -1773,8 +1773,8 @@
         "golden_still_active": true
       },
       "macd_19_39_9": {
-        "macd": -3264.732935,
-        "signal": -4045.909992,
+        "macd": -3264.734302,
+        "signal": -4045.911722,
         "line_vs_signal": "above",
         "line_vs_zero": "below_or_equal",
         "new_cross": "none",
@@ -1796,14 +1796,14 @@
     {
       "code": "261220",
       "name": "KODEX WTI원유선물(H)",
-      "count": 283,
+      "count": 282,
       "status": "recent_5d_golden",
       "latest_date": "2026-12-24",
       "latest_close": 24365.0,
       "rsi14": 46.1475,
       "macd_12_26_9": {
         "macd": -393.441817,
-        "signal": -546.340175,
+        "signal": -546.340176,
         "line_vs_signal": "above",
         "line_vs_zero": "below_or_equal",
         "new_cross": "none",
@@ -1820,8 +1820,8 @@
         "golden_still_active": true
       },
       "macd_19_39_9": {
-        "macd": -575.371152,
-        "signal": -631.906698,
+        "macd": -575.37129,
+        "signal": -631.906873,
         "line_vs_signal": "above",
         "line_vs_zero": "below_or_equal",
         "new_cross": "none",
@@ -1843,7 +1843,7 @@
     {
       "code": "133690",
       "name": "TIGER 미국나스닥100",
-      "count": 283,
+      "count": 282,
       "status": "delayed_entry_valid",
       "latest_date": "2026-12-24",
       "latest_close": 164770.0,
@@ -1867,8 +1867,8 @@
         "golden_still_active": true
       },
       "macd_19_39_9": {
-        "macd": -2037.73377,
-        "signal": -3263.439074,
+        "macd": -2037.733559,
+        "signal": -3263.438806,
         "line_vs_signal": "above",
         "line_vs_zero": "below_or_equal",
         "new_cross": "none",
@@ -1890,14 +1890,14 @@
     {
       "code": "457480",
       "name": "ACE 테슬라밸류체인액티브",
-      "count": 283,
+      "count": 282,
       "status": "delayed_entry_valid",
       "latest_date": "2026-12-24",
       "latest_close": 16950.0,
       "rsi14": 57.6007,
       "macd_12_26_9": {
         "macd": 88.975555,
-        "signal": -105.506691,
+        "signal": -105.506692,
         "line_vs_signal": "above",
         "line_vs_zero": "above",
         "new_cross": "none",
@@ -1914,8 +1914,8 @@
         "golden_still_active": true
       },
       "macd_19_39_9": {
-        "macd": -147.310803,
-        "signal": -296.567134,
+        "macd": -147.311048,
+        "signal": -296.567445,
         "line_vs_signal": "above",
         "line_vs_zero": "below_or_equal",
         "new_cross": "none",
@@ -1937,14 +1937,14 @@
     {
       "code": "0023A0",
       "name": "SOL 미국양자컴퓨팅TOP10",
-      "count": 283,
+      "count": 282,
       "status": "entry_conditions_unmet",
       "latest_date": "2026-12-24",
       "latest_close": 19270.0,
       "rsi14": 56.9622,
       "macd_12_26_9": {
         "macd": 641.342107,
-        "signal": 354.775802,
+        "signal": 354.775801,
         "line_vs_signal": "above",
         "line_vs_zero": "above",
         "new_cross": "none",
@@ -1961,8 +1961,8 @@
         "golden_still_active": true
       },
       "macd_19_39_9": {
-        "macd": 90.64269,
-        "signal": -267.827565,
+        "macd": 90.642599,
+        "signal": -267.827681,
         "line_vs_signal": "above",
         "line_vs_zero": "above",
         "new_cross": "none",
@@ -1984,7 +1984,7 @@
     {
       "code": "381180",
       "name": "TIGER 미국필라델피아반도체나스닥",
-      "count": 283,
+      "count": 282,
       "status": "delayed_entry_valid",
       "latest_date": "2026-12-24",
       "latest_close": 33855.0,
@@ -2008,8 +2008,8 @@
         "golden_still_active": true
       },
       "macd_19_39_9": {
-        "macd": -1020.22018,
-        "signal": -1458.883349,
+        "macd": -1020.22019,
+        "signal": -1458.883363,
         "line_vs_signal": "above",
         "line_vs_zero": "below_or_equal",
         "new_cross": "none",
@@ -2031,14 +2031,14 @@
     {
       "code": "456600",
       "name": "TIME 글로벌AI인공지능액티브",
-      "count": 283,
+      "count": 282,
       "status": "delayed_entry_valid",
       "latest_date": "2026-12-24",
       "latest_close": 44965.0,
       "rsi14": 54.9398,
       "macd_12_26_9": {
         "macd": -65.932724,
-        "signal": -651.969969,
+        "signal": -651.96997,
         "line_vs_signal": "above",
         "line_vs_zero": "below_or_equal",
         "new_cross": "none",
@@ -2055,8 +2055,8 @@
         "golden_still_active": true
       },
       "macd_19_39_9": {
-        "macd": -1263.289438,
-        "signal": -1831.620794,
+        "macd": -1263.2896,
+        "signal": -1831.620999,
         "line_vs_signal": "above",
         "line_vs_zero": "below_or_equal",
         "new_cross": "none",
@@ -2172,7 +2172,7 @@
     {
       "code": "448540",
       "name": "ACE 엔비디아채권혼합",
-      "count": 283,
+      "count": 282,
       "status": "recent_5d_golden",
       "latest_date": "2026-12-24",
       "latest_close": 23490.0,
@@ -2196,8 +2196,8 @@
         "golden_still_active": true
       },
       "macd_19_39_9": {
-        "macd": -553.078946,
-        "signal": -637.377109,
+        "macd": -553.078928,
+        "signal": -637.377086,
         "line_vs_signal": "above",
         "line_vs_zero": "below_or_equal",
         "new_cross": "none",
@@ -2219,14 +2219,14 @@
     {
       "code": "465580",
       "name": "ACE 미국빅테크TOP7 Plus",
-      "count": 283,
+      "count": 282,
       "status": "delayed_entry_valid",
       "latest_date": "2026-12-24",
       "latest_close": 22435.0,
       "rsi14": 58.5951,
       "macd_12_26_9": {
         "macd": -29.542426,
-        "signal": -265.199946,
+        "signal": -265.199945,
         "line_vs_signal": "above",
         "line_vs_zero": "below_or_equal",
         "new_cross": "none",
@@ -2243,8 +2243,8 @@
         "golden_still_active": true
       },
       "macd_19_39_9": {
-        "macd": -319.767962,
-        "signal": -484.509761,
+        "macd": -319.767787,
+        "signal": -484.509539,
         "line_vs_signal": "above",
         "line_vs_zero": "below_or_equal",
         "new_cross": "none",
@@ -2266,7 +2266,7 @@
     {
       "code": "0053L0",
       "name": "TIGER 차이나휴머노이드로봇",
-      "count": 283,
+      "count": 282,
       "status": "delayed_entry_valid",
       "latest_date": "2026-12-24",
       "latest_close": 9145.0,
@@ -2290,8 +2290,8 @@
         "golden_still_active": true
       },
       "macd_19_39_9": {
-        "macd": 63.803405,
-        "signal": -19.60219,
+        "macd": 63.803567,
+        "signal": -19.601985,
         "line_vs_signal": "above",
         "line_vs_zero": "above",
         "new_cross": "none",
@@ -2360,7 +2360,7 @@
     {
       "code": "487230",
       "name": "KODEX 미국AI전력핵심인프라",
-      "count": 283,
+      "count": 282,
       "status": "delayed_entry_valid",
       "latest_date": "2026-12-24",
       "latest_close": 15050.0,
@@ -2384,8 +2384,8 @@
         "golden_still_active": true
       },
       "macd_19_39_9": {
-        "macd": -423.220457,
-        "signal": -624.460799,
+        "macd": -423.220373,
+        "signal": -624.460693,
         "line_vs_signal": "above",
         "line_vs_zero": "below_or_equal",
         "new_cross": "none",
@@ -2407,7 +2407,7 @@
     {
       "code": "0118Z0",
       "name": "ACE 미국AI테크핵심산업액티브",
-      "count": 283,
+      "count": 282,
       "status": "delayed_entry_valid",
       "latest_date": "2026-12-24",
       "latest_close": 7195.0,
@@ -2431,8 +2431,8 @@
         "golden_still_active": true
       },
       "macd_19_39_9": {
-        "macd": -154.927988,
-        "signal": -241.557418,
+        "macd": -154.928033,
+        "signal": -241.557474,
         "line_vs_signal": "above",
         "line_vs_zero": "below_or_equal",
         "new_cross": "none",
@@ -2454,14 +2454,14 @@
     {
       "code": "446770",
       "name": "ACE 글로벌반도체TOP4 Plus",
-      "count": 283,
+      "count": 282,
       "status": "delayed_entry_valid",
       "latest_date": "2026-12-24",
       "latest_close": 56170.0,
       "rsi14": 48.9324,
       "macd_12_26_9": {
-        "macd": -1317.113306,
-        "signal": -2090.971173,
+        "macd": -1317.113307,
+        "signal": -2090.971174,
         "line_vs_signal": "above",
         "line_vs_zero": "below_or_equal",
         "new_cross": "none",
@@ -2478,8 +2478,8 @@
         "golden_still_active": true
       },
       "macd_19_39_9": {
-        "macd": -2998.92601,
-        "signal": -3612.536679,
+        "macd": -2998.926532,
+        "signal": -3612.537341,
         "line_vs_signal": "above",
         "line_vs_zero": "below_or_equal",
         "new_cross": "none",
@@ -2501,7 +2501,7 @@
     {
       "code": "360750",
       "name": "TIGER 미국S&P500",
-      "count": 283,
+      "count": 282,
       "status": "recent_5d_golden",
       "latest_date": "2026-12-24",
       "latest_close": 24500.0,
@@ -2525,8 +2525,8 @@
         "golden_still_active": true
       },
       "macd_19_39_9": {
-        "macd": -294.547639,
-        "signal": -400.490973,
+        "macd": -294.547634,
+        "signal": -400.490966,
         "line_vs_signal": "above",
         "line_vs_zero": "below_or_equal",
         "new_cross": "none",
@@ -2642,7 +2642,7 @@
     {
       "code": "453810",
       "name": "KODEX 인도Nifty50",
-      "count": 283,
+      "count": 282,
       "status": "watch",
       "latest_date": "2026-12-24",
       "latest_close": 12170.0,
@@ -2666,8 +2666,8 @@
         "golden_still_active": false
       },
       "macd_19_39_9": {
-        "macd": 204.306707,
-        "signal": 245.429122,
+        "macd": 204.30673,
+        "signal": 245.429151,
         "line_vs_signal": "below_or_equal",
         "line_vs_zero": "above",
         "new_cross": "none",
@@ -2689,7 +2689,7 @@
     {
       "code": "245710",
       "name": "ACE 베트남VN30(합성)",
-      "count": 283,
+      "count": 282,
       "status": "new_sell_signal",
       "latest_date": "2026-12-24",
       "latest_close": 24050.0,
@@ -2713,8 +2713,8 @@
         "golden_still_active": false
       },
       "macd_19_39_9": {
-        "macd": -571.314971,
-        "signal": -556.837275,
+        "macd": -571.314864,
+        "signal": -556.83714,
         "line_vs_signal": "below_or_equal",
         "line_vs_zero": "below_or_equal",
         "new_cross": "dead",
