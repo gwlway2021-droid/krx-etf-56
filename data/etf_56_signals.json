@@ -1,6 +1,6 @@
 {
   "source": "KRX Open API ETF 일별매매정보 (일별 종가, 수정종가 아님)",
-  "requested_end": "2026-12-26",
+  "requested_end": "2026-12-27",
   "analysis_base_date": "2026-12-24",
   "collected_trading_days": 282,
   "target_count": 58,
